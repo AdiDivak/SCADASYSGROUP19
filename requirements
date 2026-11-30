@@ -1,0 +1,6 @@
+==== pymodbus version ====
+version: 3.16.2  
+
+type for what version: pip show pymodbus  
+
+type to install if "pip show" not found: pip install pymodbus
