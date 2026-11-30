@@ -14,6 +14,7 @@ For testing and running locally at home, there's going to be two modes, a simula
 ==== What each file does ====  
 README: explains the project, how to install, switch between simulator and supervisor mode, etc.  
 requirements: just explain which pymodbus version used.  
+resources: helpful guides how to use pymodbus  
 gitignore: ignore the following file/folder: __pychache__/, .vscode/  
 config: one single place for the IP port, addresses, and where you'll switch modes.  
 docs:  
