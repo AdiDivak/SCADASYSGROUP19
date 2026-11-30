@@ -17,5 +17,5 @@ requirements: just explain which pymodbus version used.
 gitignore: ignore the following file/folder: __pychache__/, .vscode/  
 config: one single place for the IP port, addresses, and where you'll switch modes.  
 docs:  
-&nbsp; modbus_map  
+&nbsp;&nbsp; modbus_map  
 
