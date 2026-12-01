@@ -1,0 +1,9 @@
+#Python
+__pychache__/
+.pytest_cache/
+
+#VScode studio
+.vscode/
+
+#local
+logs/
