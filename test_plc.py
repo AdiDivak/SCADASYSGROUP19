@@ -8,13 +8,11 @@ import time
 PORT = int(sys.argv[1]) if len(sys.argv) > 1 else 5020
 COIL_START, COIL_STOP, COIL_LIGHT = 0, 1, 2
 SIZE = 100
-
 lock = threading.Lock()
 coils = [0] * SIZE
 discrete = [0] * SIZE
 holding = [0] * SIZE
 inputs = [0] * SIZE
-
 
 def recv_exact(conn, n):
     data = b""
@@ -25,18 +23,16 @@ def recv_exact(conn, n):
         data += chunk
     return data
 
-
 def pack_bits(bits):
     out = bytearray((len(bits) + 7) // 8)
     for i, b in enumerate(bits):
         if b:
-            out[i // 8] |= 1 << (i % 8)       # first coil = lowest bit
+            out[i // 8] |= 1 << (i % 8) #the first coil = lowest bit
     return bytes(out)
-
 
 def handle_pdu(pdu):
     fc = pdu[0]
-    err = lambda code: bytes([fc | 0x80, code])   # 1=bad function, 2=bad address, 3=bad value
+    err = lambda code: bytes([fc | 0x80, code]) #if 1=bad function, 2=bad address, 3=bad value
     try:
         with lock:
             if fc in (1, 2):
@@ -85,7 +81,6 @@ def handle_pdu(pdu):
         return err(3)
     return err(1)
 
-
 def serve_client(conn, addr):
     print(f"client connected: {addr[0]}:{addr[1]}")
     try:
@@ -100,7 +95,6 @@ def serve_client(conn, addr):
         conn.close()
         print(f"client disconnected: {addr[0]}:{addr[1]}")
 
-
 def plc_logic():
     """light = (Start OR light) AND NOT Stop"""
     last = None
@@ -113,14 +107,13 @@ def plc_logic():
             last = state
         time.sleep(0.1)
 
-
 def main():
     threading.Thread(target=plc_logic, daemon=True).start()
     srv = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
     srv.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
     srv.bind(("0.0.0.0", PORT))
     srv.listen(5)
-    print(f"Fake PLC (no asyncio) listening on 0.0.0.0:{PORT}. Ctrl+C to stop.")
+    print(f"Fake PLC listening on 0.0.0.0:{PORT}. Ctrl+C to stop.")
     try:
         while True:
             conn, addr = srv.accept()
