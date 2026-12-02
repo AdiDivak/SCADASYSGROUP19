@@ -16,7 +16,7 @@ ENCLAVES = {
     },
 }
 
-# 0-based pymodbus addresses (CCW 00001 -> 0). Update to match your CCW Modbus mapping.
+#0-based pymodbus addresses (CCW 00001 -> 0). Update to match your CCW Modbus mapping.
 COIL_START = 0
 COIL_STOP = 1
 COIL_LIGHT = 2
