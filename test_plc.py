@@ -1,3 +1,11 @@
+"""This is a fake Modbus TCP PLC using only the standard library (threads).
+HOW TO USE: go in terminal and run, "python fake_plc.py [put port]"
+ex. python fake_plc.py 5021 OR python fake_plc.py 5024
+open 4 fake PLC in background (run 5021,22,23, and 24) and run supervisory.py, 
+then run "supervisory.py start enclave1"
+MAKE SURE: MODE = "sim" in config.py
+The supports function codes 1, 2, 3, 4, 5, 6, 15, 16. All addresses are 0-based.
+"""
 from os import path #gtemporarily 
 import socket
 import struct
