@@ -17,6 +17,6 @@ requirements: just explain which pymodbus version used.
 resources: helpful guides how to use pymodbus  
 gitignore: ignore the following file/folder: __pychache__/, .vscode/  
 config: one single place for the IP port, addresses, and where you'll switch modes.  
-docs:  
-&emsp; modbus_map  
+test_plc.py: start fake plc's, with port 5021-24, do what enclaves are available to supervisory
+supervisory.py: receive all packets from enclaves and display their status. Also used to start/end enclaves that are available.
 
