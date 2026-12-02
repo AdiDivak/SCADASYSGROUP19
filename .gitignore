@@ -1,9 +1,9 @@
 #Python
 __pychache__/
 .pytest_cache/
+.venv/
+wheels/
 
 #VScode studio
 .vscode/
 
-#local
-logs/
