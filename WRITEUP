@@ -1,1 +1,4 @@
 Using the guide posted in #links in discord, we're gonna try using modbus TCP. The python software could read tank levels, pump states, and other PLC data.
+
+pymodbus was the used protocol for enclave communications, the proof of concept of modbus testing with PLC is with mode = sim and test_plc.py
+After PLC logic and IP addresses for devices established, communications for campus setup will be updated, figuring out what data will be exchanged around.
